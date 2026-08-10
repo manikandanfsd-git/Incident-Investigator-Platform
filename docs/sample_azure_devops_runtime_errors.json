@@ -1,0 +1,97 @@
+[
+  {
+    "timestamp": "2026-08-06T09:00:00.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Release pipeline 'Orders-API-Release' triggered for build #245 (commit 8f3a1c2)",
+    "pipelineId": "orders-api-release",
+    "buildId": "245"
+  },
+  {
+    "timestamp": "2026-08-06T09:00:45.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Stage 'Deploy to Production' started on agent 'azure-pipelines-agent-07'"
+  },
+  {
+    "timestamp": "2026-08-06T09:01:10.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Task 'AzureRmWebAppDeployment' completed successfully - deployed to orders-api-prod"
+  },
+  {
+    "timestamp": "2026-08-06T09:01:15.000Z",
+    "level": "WARN",
+    "service": "azure-devops-release-pipeline",
+    "message": "Task 'EF Core Migration (dotnet ef database update)' exited with non-zero code 1, but pipeline continued because continueOnError=true",
+    "errorCode": "1"
+  },
+  {
+    "timestamp": "2026-08-06T09:01:20.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Release 'Release-245' deployment succeeded, stage 'Deploy to Production' completed"
+  },
+  {
+    "timestamp": "2026-08-06T09:02:05.000Z",
+    "level": "ERROR",
+    "service": "orders-api",
+    "message": "Unhandled exception while processing GET /api/orders/12345",
+    "exception": "System.Data.SqlClient.SqlException: Invalid column name 'DiscountCode'.\n   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)\n   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)\n   at OrdersApi.Data.OrdersRepository.GetOrderByIdAsync(Int32 id) in /src/Data/OrdersRepository.cs:line 42"
+  },
+  {
+    "timestamp": "2026-08-06T09:02:10.000Z",
+    "level": "ERROR",
+    "service": "orders-api",
+    "message": "Unhandled exception while processing POST /api/orders",
+    "exception": "System.Data.SqlClient.SqlException: Invalid column name 'DiscountCode'.\n   at OrdersApi.Data.OrdersRepository.CreateOrderAsync(OrderDto order) in /src/Data/OrdersRepository.cs:line 78"
+  },
+  {
+    "timestamp": "2026-08-06T09:02:30.000Z",
+    "level": "ERROR",
+    "service": "orders-api",
+    "message": "47 requests failed with HTTP 500 in the last 60 seconds (error rate 92%)"
+  },
+  {
+    "timestamp": "2026-08-06T09:05:00.000Z",
+    "level": "ERROR",
+    "service": "azure-monitor-alerts",
+    "message": "Alert 'orders-api-high-error-rate' fired: Server Exceptions (312) exceeded threshold (50) on orders-api-prod over 5 minutes"
+  },
+  {
+    "timestamp": "2026-08-06T09:06:15.000Z",
+    "level": "INFO",
+    "service": "on-call-engineer",
+    "message": "Acknowledged alert 'orders-api-high-error-rate', investigating orders-api 500 errors correlated with Release-245"
+  },
+  {
+    "timestamp": "2026-08-06T09:08:40.000Z",
+    "level": "INFO",
+    "service": "on-call-engineer",
+    "message": "Root cause identified: EF Core migration '20260806_AddDiscountCode' failed silently during release (continueOnError=true masked the failure), leaving dbo.Orders without the new DiscountCode column while application code expected it"
+  },
+  {
+    "timestamp": "2026-08-06T09:10:00.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Manual redeploy triggered: rolling back to 'Release-244' (previous stable build) on orders-api-prod"
+  },
+  {
+    "timestamp": "2026-08-06T09:12:30.000Z",
+    "level": "INFO",
+    "service": "azure-devops-release-pipeline",
+    "message": "Release 'Release-244' deployment succeeded, rollback complete"
+  },
+  {
+    "timestamp": "2026-08-06T09:13:00.000Z",
+    "level": "INFO",
+    "service": "orders-api",
+    "message": "Service healthy: 0 errors in the last 60 seconds"
+  },
+  {
+    "timestamp": "2026-08-06T09:15:00.000Z",
+    "level": "INFO",
+    "service": "on-call-engineer",
+    "message": "Incident resolved: rollback to Release-244 confirmed stable. Migration fix for DiscountCode column scheduled for next release window with continueOnError removed from the pipeline task"
+  }
+]

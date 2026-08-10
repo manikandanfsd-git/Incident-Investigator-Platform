@@ -1,0 +1,56 @@
+[
+  {
+    "timestamp": "2026-08-06T09:01:25.000Z",
+    "level": "ERROR",
+    "service": "azure-sql-database",
+    "message": "Invalid column name 'DiscountCode'. (Error 207, Severity 16, State 1) - database error on database 'orders-db'"
+  },
+  {
+    "timestamp": "2026-08-06T09:01:26.000Z",
+    "level": "ERROR",
+    "service": "azure-sql-database",
+    "message": "Invalid column name 'DiscountCode'. (Error 207, Severity 16, State 1) - database error on database 'orders-db'"
+  },
+  {
+    "timestamp": "2026-08-06T09:02:00.000Z",
+    "level": "WARN",
+    "service": "azure-sql-database",
+    "message": "Query execution failing repeatedly for statement referencing dbo.Orders.DiscountCode - column not found in schema"
+  },
+  {
+    "timestamp": "2026-08-06T09:03:15.000Z",
+    "level": "INFO",
+    "service": "azure-sql-database",
+    "message": "DTU consumption at 88% on orders-db due to repeated failed query retries from orders-api-prod connection pool"
+  },
+  {
+    "timestamp": "2026-08-06T09:04:00.000Z",
+    "level": "WARN",
+    "service": "azure-sql-database",
+    "message": "Connection pool exhausted for orders-api-prod: too many connections (98/100) opened due to retry storm from failing queries"
+  },
+  {
+    "timestamp": "2026-08-06T09:04:45.000Z",
+    "level": "ERROR",
+    "service": "azure-sql-database",
+    "message": "Could not connect to database 'orders-db': connection refused - pool at capacity"
+  },
+  {
+    "timestamp": "2026-08-06T09:08:50.000Z",
+    "level": "INFO",
+    "service": "azure-sql-database",
+    "message": "Schema drift detected: migration '20260806_AddDiscountCode' is recorded in __EFMigrationsHistory but the DiscountCode column is missing from dbo.Orders"
+  },
+  {
+    "timestamp": "2026-08-06T09:12:35.000Z",
+    "level": "INFO",
+    "service": "azure-sql-database",
+    "message": "Query volume returning to baseline on orders-db following application rollback to Release-244"
+  },
+  {
+    "timestamp": "2026-08-06T09:15:10.000Z",
+    "level": "INFO",
+    "service": "azure-sql-database",
+    "message": "DTU consumption back to nominal (12%) on orders-db, connection pool at 8/100"
+  }
+]
